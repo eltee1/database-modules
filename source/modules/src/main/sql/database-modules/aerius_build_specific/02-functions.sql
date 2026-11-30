@@ -4,7 +4,7 @@
  * Function to return a buffered geometry, based on the GEOMETRY_TOLERANCE constant.
  * The tolerance which is used here, is half of the constant.
  * @param v_negative Use negative value of the constant (TRUE) or not (FALSE). 
- * the "join=mitre" option is to ensure that the sharp angles in the geometry remain instead of bering returned rounded (default is "join=round"). 
+ * the "join=mitre" option is to ensure that the sharp angles in the geometry remain instead of being returned rounded (default is "join=round"). 
  */
 CREATE OR REPLACE FUNCTION ae_buffer_with_tolerance (v_geometry geometry(MultiPolygon), v_negative boolean)
 	RETURNS geometry(MultiPolygon) AS

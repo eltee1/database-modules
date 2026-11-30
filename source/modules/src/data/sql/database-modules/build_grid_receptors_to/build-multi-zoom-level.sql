@@ -1,7 +1,3 @@
--- Refresh buffered materialized view
-BEGIN; REFRESH MATERIALIZED VIEW nature.assessment_areas_buffered; COMMIT;
-
-
 -- build
 SELECT system.raise_notice('Build: receptors_to_assessment_areas @ ' || timeofday());
 {multithread on: SELECT assessment_area_id FROM nature.assessment_areas ORDER BY assessment_area_id}

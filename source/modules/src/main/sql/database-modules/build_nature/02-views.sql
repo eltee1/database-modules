@@ -54,8 +54,8 @@ SELECT
  * build_relevant_habitat_areas_view
  * ---------------------------------
  * View to fill the relevant_habitat_areas table, based on habitat_areas.
- * The intersection between the habitat- and nature geometries is negatively buffered to introduce a geometric tolerance. After
- * the intersection, the resulting geometry is buffered back to the original width, with an addotional parameter "join=mitre" for the ST_Buffer function.
+ * The intersection between the habitat- and nature geometries is negatively buffered (inward) to introduce geometric tolerance. After
+ * the intersection, the resulting geometry is buffered back to the original width (outward), with an additional parameter "join=mitre" in the ST_Buffer function.
  * This parameter ensures that the original geometry is returned instead of rounded at the sharp edged as a standard ST_Buffer would return.
  *
  * The following two situations are relevant:
@@ -78,7 +78,7 @@ WITH
 			species_directive,
 			habitat_directive,
 			design_status AS natura2000_directive_area_design_status,
-			geometry_buffered
+			geometry
 
 			FROM natura2000_directive_areas_buffered
 				INNER JOIN natura2000_directives USING (natura2000_directive_id)
@@ -105,8 +105,8 @@ WITH
 					habitat_type_id,
 					natura2000_directive_area_id,
 					coverage,
-					natura2000_directive_area_properties.geometry_buffered AS natura2000_directive_area_geometry_buffered,
-					habitat_areas_buffered.geometry_buffered AS habitat_area_geometry_buffered
+					natura2000_directive_area_properties.geometry AS natura2000_directive_area_geometry_buffered,
+					habitat_areas_buffered.geometry AS habitat_area_geometry_buffered
 
 					FROM habitat_areas_buffered
 						INNER JOIN habitat_types USING (habitat_type_id)
@@ -134,8 +134,8 @@ WITH
 					habitat_type_id,
 					natura2000_directive_area_id,
 					coverage,
-					natura2000_directive_area_properties.geometry_buffered AS natura2000_directive_area_geometry,
-					habitat_areas_buffered.geometry_buffered AS habitat_area_geometry
+					natura2000_directive_area_properties.geometry AS natura2000_directive_area_geometry_buffered,
+					habitat_areas_buffered.geometry AS habitat_area_geometry_buffered
 
 					FROM habitat_areas_buffered
 						INNER JOIN habitat_type_sensitivity_view USING (habitat_type_id)

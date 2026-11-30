@@ -25,8 +25,8 @@ SELECT
 		LEFT JOIN 
 			(SELECT
 				assessment_area_id,
-				(ae_determine_hexagon_intersections(geometry_buffered)).receptor_id,
-				(ae_determine_hexagon_intersections(geometry_buffered)).zoom_level
+				(ae_determine_hexagon_intersections(geometry)).receptor_id,
+				(ae_determine_hexagon_intersections(geometry)).zoom_level
 				
 				FROM nature.assessment_areas_buffered
 				
