@@ -25,10 +25,11 @@ SELECT
 		LEFT JOIN 
 			(SELECT
 				assessment_area_id,
-				(ae_determine_hexagon_intersections(geometry)).receptor_id,
-				(ae_determine_hexagon_intersections(geometry)).zoom_level
+				(ae_determine_hexagon_intersections(buffered.geometry)).receptor_id,
+				(ae_determine_hexagon_intersections(buffered.geometry)).zoom_level
 				
-				FROM nature.assessment_areas_buffered
+				FROM nature.buffered_assessment_areas_geometries AS buffered
+					INNER JOIN nature.assessment_areas USING (assessment_area_id)
 				
 				WHERE type = 'natura2000_area'
 			) AS reduced
@@ -73,7 +74,8 @@ SELECT
 				critical_deposition_area_id,
 				(ae_determine_hexagon_intersections(geometry_buffered)).receptor_id,
 				(ae_determine_hexagon_intersections(geometry_buffered)).zoom_level
-			FROM nature.critical_deposition_areas_buffered
+			
+				FROM nature.critical_deposition_areas_buffered
 			) AS reduced
 		USING (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level)
 ;

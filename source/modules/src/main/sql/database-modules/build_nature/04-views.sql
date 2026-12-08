@@ -78,9 +78,10 @@ WITH
 			species_directive,
 			habitat_directive,
 			design_status AS natura2000_directive_area_design_status,
-			geometry
+			buffered.geometry
 
-			FROM natura2000_directive_areas_buffered
+			FROM buffered_natura2000_directive_areas_geometries AS buffered
+				INNER JOIN natura2000_directive_areas USING (natura2000_area_id, natura2000_directive_area_id)
 				INNER JOIN natura2000_directives USING (natura2000_directive_id)
 				INNER JOIN natura2000_area_properties USING (natura2000_area_id)
 	)
@@ -90,7 +91,7 @@ WITH
 			habitat_area_id,
 			habitat_type_id,
 			coverage,
-			buffer_with_tolerance_outward(
+			nature.buffer_with_tolerance_outward(
 				ST_Union(
 					ST_Intersection(natura2000_directive_area_geometry_buffered, habitat_area_geometry_buffered)
 				)
@@ -106,9 +107,10 @@ WITH
 					natura2000_directive_area_id,
 					coverage,
 					natura2000_directive_area_properties.geometry AS natura2000_directive_area_geometry_buffered,
-					habitat_areas_buffered.geometry AS habitat_area_geometry_buffered
+					buffered_habitat_areas_geometries.geometry AS habitat_area_geometry_buffered
 
-					FROM habitat_areas_buffered
+					FROM buffered_habitat_areas_geometries
+						INNER JOIN habitat_areas USING (habitat_area_id)
 						INNER JOIN habitat_types USING (habitat_type_id)
 						INNER JOIN habitat_type_sensitivity_view USING (habitat_type_id)
 						INNER JOIN natura2000_directive_area_properties USING (assessment_area_id)
@@ -135,9 +137,10 @@ WITH
 					natura2000_directive_area_id,
 					coverage,
 					natura2000_directive_area_properties.geometry AS natura2000_directive_area_geometry_buffered,
-					habitat_areas_buffered.geometry AS habitat_area_geometry_buffered
+					buffered_habitat_areas_geometries.geometry AS habitat_area_geometry_buffered
 
-					FROM habitat_areas_buffered
+					FROM buffered_habitat_areas_geometries
+						INNER JOIN habitat_areas USING (habitat_area_id)
 						INNER JOIN habitat_type_sensitivity_view USING (habitat_type_id)
 						INNER JOIN natura2000_directive_area_properties USING (assessment_area_id)
 						INNER JOIN designated_species_to_habitats_view USING (assessment_area_id, habitat_type_id)

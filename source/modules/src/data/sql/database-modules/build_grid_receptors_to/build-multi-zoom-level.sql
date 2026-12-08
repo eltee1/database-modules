@@ -50,7 +50,7 @@ BEGIN;
 		description,
 		relevant,
 		geometry,
-		buffer_with_tolerance_inward(geometry) AS geometry_buffered
+		nature.buffer_with_tolerance_inward(geometry) AS geometry_buffered
 
 		FROM nature.critical_deposition_areas_view 
 	;
