@@ -2,9 +2,9 @@
  * build_relevant_habitat_areas_view
  * ---------------------------------
  * View to fill the relevant_habitat_areas table, based on habitat_areas.
- * The intersection between the habitat- and nature geometries is negatively buffered (inward) to introduce geometric tolerance. After
- * the intersection, the resulting geometry is buffered back to the original width (outward), with an additional parameter "join=mitre" in the ST_Buffer function.
- * This parameter ensures that the original geometry is returned instead of rounded at the sharp edged as a standard ST_Buffer would return.
+ * For the intersection between the habitat- and nature, inward-buffered geometries are used to introduce geometric tolerance. After the 
+ * intersection, the resulting geometry is outward buffered to the original width, with an additional parameter "join=mitre" in the ST_Buffer function.
+ * This parameter ensures that the geometry is returned with sharp edges instead of rounded as a standard ST_Buffer would return.
  *
  * The following two situations are relevant:
  * - Nitrogen sensitive designated habitat (or H9999) within a habitat directive area.
