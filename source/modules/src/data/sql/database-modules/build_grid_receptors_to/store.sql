@@ -2,7 +2,9 @@ SELECT system.store_table('grid.receptors_to_assessment_areas', '{data_folder}/e
 SELECT system.store_table('grid.receptors_to_critical_deposition_areas', '{data_folder}/export/{tablename}_{datesuffix}.txt');
 
 
+--
 -- Store the rows from receptor_to_*  that are dropped due to the intersect with tolerance.
+--
 SELECT system.store_query('grid.receptors_to_assessment_areas_non_robust_receptors',
 	$$ SELECT
 			receptor_id,

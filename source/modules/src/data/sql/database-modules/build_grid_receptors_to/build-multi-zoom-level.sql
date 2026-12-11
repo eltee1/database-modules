@@ -1,8 +1,12 @@
--- build
 SELECT system.raise_notice('Build: receptors_to_assessment_areas @ ' || timeofday());
+
 {multithread on: SELECT assessment_area_id FROM nature.assessment_areas ORDER BY assessment_area_id}
+
+	-- For the executed multi thread code execution the import_common_into_schema search path schema is not set.
+	-- This is the only way I could find to make this code work.
 	SET search_path TO 'grid', 'public';
-	INSERT INTO grid.receptors_to_assessment_areas_tolerance (receptor_id, assessment_area_id, zoom_level, is_robust_intersect, surface)
+
+	INSERT INTO receptors_to_assessment_areas_tolerance (receptor_id, assessment_area_id, zoom_level, is_robust_intersect, surface)
 	SELECT
 		receptor_id,
 		assessment_area_id,
@@ -10,7 +14,7 @@ SELECT system.raise_notice('Build: receptors_to_assessment_areas @ ' || timeofda
 		is_robust_intersect,
 		surface
 
-		FROM grid.build_receptors_to_assessment_areas_tolerance_view
+		FROM build_receptors_to_assessment_areas_tolerance_view
 		
 		WHERE assessment_area_id = {assessment_area_id}
 	;
@@ -58,9 +62,14 @@ COMMIT;
 
 
 SELECT system.raise_notice('Build: receptors_to_critical_deposition_areas @ ' || timeofday());
+
 {multithread on: SELECT assessment_area_id, critical_deposition_area_type FROM nature.assessment_areas CROSS JOIN (SELECT unnest(enum_range(null::public.critical_deposition_area_type)) AS critical_deposition_area_type) AS types ORDER BY assessment_area_id, critical_deposition_area_type }
+
+	-- For the executed multi thread code execution the import_common_into_schema search path schema is not set.
+	-- This is the only way I could find to make this code work.
 	SET search_path TO 'grid', 'public';
-	INSERT INTO grid.receptors_to_critical_deposition_areas_tolerance (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level, is_robust_intersect, surface, receptor_habitat_coverage)
+	
+	INSERT INTO receptors_to_critical_deposition_areas_tolerance (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level, is_robust_intersect, surface, receptor_habitat_coverage)
 	SELECT 
 		assessment_area_id,
 		type,
@@ -71,7 +80,7 @@ SELECT system.raise_notice('Build: receptors_to_critical_deposition_areas @ ' ||
 		surface,
 		receptor_habitat_coverage
 
-		FROM grid.build_receptors_to_critical_deposition_areas_tolerance_view 
+		FROM build_receptors_to_critical_deposition_areas_tolerance_view 
 		
 		WHERE
 			assessment_area_id = {assessment_area_id}
