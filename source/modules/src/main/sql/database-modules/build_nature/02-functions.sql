@@ -6,13 +6,13 @@
  * @param v_negative Use negative value of the constant (TRUE) or not (FALSE). 
  * the "join=mitre" option is to ensure that the sharp angles in the geometry remain instead of being returned rounded (default is "join=round"). 
  */
-CREATE OR REPLACE FUNCTION nature.ae_buffer_with_tolerance (v_geometry geometry(MultiPolygon), v_negative boolean)
+CREATE OR REPLACE FUNCTION ae_buffer_with_tolerance (v_geometry geometry(MultiPolygon), v_negative boolean)
 	RETURNS geometry(MultiPolygon) AS
 $BODY$
-	SELECT public.ST_CollectionExtract(
-		public.ST_Multi(
-			public.ST_MakeValid(
-				public.ST_Buffer(v_geometry, 
+	SELECT ST_CollectionExtract(
+		ST_Multi(
+			ST_MakeValid(
+				ST_Buffer(v_geometry, 
 					system.constant('GEOMETRY_TOLERANCE')::numeric * CASE WHEN v_negative THEN -0.5 ELSE 0.5 END,
 					'join=mitre'
 				)
@@ -28,7 +28,7 @@ LANGUAGE sql IMMUTABLE;
  * ----------------------------
  * Function to return a inward buffered geometry, based on the ae_buffer_with_tolerance function.
  */
-CREATE OR REPLACE FUNCTION nature.buffer_with_tolerance_inward (v_geometry geometry(MultiPolygon))
+CREATE OR REPLACE FUNCTION buffer_with_tolerance_inward (v_geometry geometry(MultiPolygon))
 	RETURNS geometry(MultiPolygon) AS
 $BODY$
 	SELECT nature.ae_buffer_with_tolerance(v_geometry, TRUE)
@@ -41,7 +41,7 @@ LANGUAGE sql IMMUTABLE;
  * -----------------------------
  * Function to return a outward buffered geometry, based on the ae_buffer_with_tolerance function.
  */
-CREATE OR REPLACE FUNCTION nature.buffer_with_tolerance_outward (v_geometry geometry(MultiPolygon))
+CREATE OR REPLACE FUNCTION buffer_with_tolerance_outward (v_geometry geometry(MultiPolygon))
 	RETURNS geometry(MultiPolygon) AS
 $BODY$
 	SELECT nature.ae_buffer_with_tolerance(v_geometry, FALSE)
