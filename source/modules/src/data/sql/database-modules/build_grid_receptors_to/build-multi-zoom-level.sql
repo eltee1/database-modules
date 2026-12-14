@@ -45,7 +45,7 @@ COMMIT;
 
 SELECT system.raise_notice('Build: critical_deposition_areas @ ' || timeofday());
 BEGIN;
-	INSERT INTO nature.critical_deposition_areas_buffered (assessment_area_id, type, critical_deposition_area_id, name, description, relevant, geometry, geometry_buffered)
+	INSERT INTO nature.critical_deposition_areas (assessment_area_id, type, critical_deposition_area_id, name, description, relevant, geometry, geometry_buffered)
 	SELECT 
 		assessment_area_id,
 		type,

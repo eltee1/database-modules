@@ -65,7 +65,7 @@ SELECT
 			(ae_determine_hexagon_intersections(geometry)).surface,
 			(ae_determine_hexagon_intersections(geometry)).zoom_level
 		
-			FROM nature.critical_deposition_areas_buffered
+			FROM nature.critical_deposition_areas
 		) AS original
 		LEFT JOIN 
 			(SELECT
@@ -75,7 +75,7 @@ SELECT
 				(ae_determine_hexagon_intersections(geometry_buffered)).receptor_id,
 				(ae_determine_hexagon_intersections(geometry_buffered)).zoom_level
 			
-				FROM nature.critical_deposition_areas_buffered
+				FROM nature.critical_deposition_areas
 			) AS reduced
 		USING (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level)
 ;
