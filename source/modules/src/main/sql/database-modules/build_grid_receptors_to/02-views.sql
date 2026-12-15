@@ -32,8 +32,7 @@ SELECT
 					INNER JOIN nature.assessment_areas USING (assessment_area_id)
 				
 				WHERE type = 'natura2000_area'
-			) AS reduced
-		USING (assessment_area_id, receptor_id, zoom_level)
+			) AS reduced USING (assessment_area_id, receptor_id, zoom_level)
 ;
 
 
@@ -76,6 +75,5 @@ SELECT
 				(ae_determine_hexagon_intersections(geometry_buffered)).zoom_level
 			
 				FROM nature.critical_deposition_areas
-			) AS reduced
-		USING (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level)
+			) AS reduced USING (assessment_area_id, type, critical_deposition_area_id, receptor_id, zoom_level)
 ;

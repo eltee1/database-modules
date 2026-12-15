@@ -8,7 +8,7 @@ BEGIN;
 	SELECT
 		assessment_area_id,
 		buffer_with_tolerance_inward(geometry) AS geometry
-		
+
 		FROM natura2000_areas
 
 		ORDER BY assessment_area_id
@@ -23,9 +23,9 @@ BEGIN;
 		natura2000_directive_area_id,
 		buffer_with_tolerance_inward(geometry) AS geometry
 
-		FROM nature.natura2000_directive_areas
+		FROM natura2000_directive_areas
 
-		ORDER BY 
+		ORDER BY
 			natura2000_area_id,
 			natura2000_directive_area_id
 	;
@@ -38,12 +38,29 @@ BEGIN;
 		habitat_area_id,
 		buffer_with_tolerance_inward(geometry) AS geometry
 
-		FROM nature.habitat_areas
+		FROM habitat_areas
 
 		ORDER BY habitat_area_id
 	;
 COMMIT;
 
+
+SELECT system.raise_notice('Build: critical_deposition_areas with buffered geometry column @ ' || timeofday());
+BEGIN;
+	INSERT INTO critical_deposition_areas (assessment_area_id, type, critical_deposition_area_id, name, description, relevant, geometry, geometry_buffered)
+	SELECT 
+		assessment_area_id,
+		type,
+		critical_deposition_area_id,
+		name,
+		description,
+		relevant,
+		geometry,
+		buffer_with_tolerance_inward(geometry) AS geometry_buffered
+
+		FROM critical_deposition_areas_view 
+	;
+COMMIT;
 
 
 --
@@ -58,7 +75,7 @@ SELECT system.raise_notice('Build: relevant_habitat_areas @ ' || timeofday());
 	SET search_path TO 'nature', 'public';
 
 	INSERT INTO relevant_habitat_areas (assessment_area_id, habitat_area_id, habitat_type_id, coverage, geometry)
-		SELECT 
+		SELECT
 			assessment_area_id,
 			habitat_area_id,
 			habitat_type_id,

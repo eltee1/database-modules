@@ -10,7 +10,7 @@
  * - Nitrogen sensitive designated habitat (or H9999) within a habitat directive area.
  * - Designated habitat- or birdspecies within a nitrogen sensitve habitat area within a habitat or species directive area.
  *
- * Only the relevant part of the geometry is keept, which would be the intersection between N2000 directive area and habitat area that match these conditions.
+ * Only the relevant part of the geometry is kept, which would be the intersection between N2000 directive area and habitat area that match these conditions.
  *
  * As well as these conditions, the N2000 directive areas, habitats and species should have the correct design status.
  * When the directive area is in the definitive ('definitief') state,

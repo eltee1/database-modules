@@ -25,11 +25,12 @@ CREATE INDEX idx_receptors_to_assessment_areas_tolerance_assessment_area_id ON r
  * receptors_to_critical_deposition_areas_tolerance
  * ------------------------------------------------
  * Table linking hexagons (by receptor_id), critical deposition areas and assessment areas (mostly natura2000 areas) with the intersected surface
- * and corresponding coverage of that critical deposition area.
+ * and corresponding coverage of that critical deposition area. Has en extra column in comparison with its counterpart without the *_tolerance profix.
+ * This table will only be created in the nature-grid build; it implements the geometric tolerance. The data for use in the Aerius-products will be exported 
+ * with the filter IS TRUE on the is_robust_intersect column and imported in the Aerius-product (like Monitor or Calculator) in the original version of this table, 
+ * so without the "_tolerance" profix.
  *
- * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. This column
- * is only present in the nature-grid build. The data is exported with the filter IS TRUE on this column and imported in the regular Monitor-build in the 
- * original version of this table, so without the "_tolerance" addition.
+ * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. 
  * @column surface Area of the intersection of the hexagon and the critical deposition area.
  * @column receptor_habitat_coverage Average coverage of the critical deposition area on this receptor.
  * The coverage of all (relevant) habitat types that intersect with the hexagon is weighted according to the intersection surface, and averaged.
