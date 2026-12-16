@@ -1,8 +1,10 @@
 /*
  * ae_buffer_with_tolerance
  * ------------------------
- * Function to return a buffered geometry, based on the GEOMETRY_TOLERANCE constant.
- * The tolerance which is used here, is half of the constant.
+ * Function to return a buffered geometry, based on the GEOMETRY_TOLERANCE constant. This constant is set to 0.1m (10 cm), 
+ * the function actually uses half of that value (0.05m / 5 cm). This is because the tolerance is only applied during geometric intersections 
+ * between two geometries, such as habitats and nature2000_areas. Applying a 5 cm buffer to both geometries results in a combined effective tolerance of 10 cm. 
+ * The database constant is intentionally kept at 0.1m so that it clearly reflects the overall 10 cm tolerance used in intersections.
  * @param v_negative Use negative value of the constant (TRUE) or not (FALSE). 
  * the "join=mitre" option is to ensure that the sharp angles in the geometry remain instead of being returned rounded (default is "join=round"). 
  */
