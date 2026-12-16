@@ -3,7 +3,7 @@ SELECT system.store_table('grid.receptors_to_critical_deposition_areas', '{data_
 
 
 --
--- Store the rows from receptor_to_*  that are dropped due to the intersect with tolerance.
+-- Store the rows from receptor_to_*  that are dropped due to the intersect with tolerance. For analysis purposes only; data will NOT be imported in a Aerius product.
 --
 SELECT system.store_query('grid.receptors_to_assessment_areas_non_robust_receptors',
 	$$ SELECT

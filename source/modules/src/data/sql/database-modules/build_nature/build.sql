@@ -47,13 +47,11 @@ COMMIT;
 
 SELECT system.raise_notice('Build: critical_deposition_areas with buffered geometry column @ ' || timeofday());
 BEGIN;
-	INSERT INTO critical_deposition_areas (assessment_area_id, type, critical_deposition_area_id, name, description, relevant, geometry, geometry_buffered)
+	INSERT INTO critical_deposition_areas (assessment_area_id, type, critical_deposition_area_id, relevant, geometry, geometry_buffered)
 	SELECT 
 		assessment_area_id,
 		type,
 		critical_deposition_area_id,
-		name,
-		description,
 		relevant,
 		geometry,
 		buffer_with_tolerance_inward(geometry) AS geometry_buffered
