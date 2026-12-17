@@ -2,9 +2,6 @@
  * receptors_to_assessment_areas_tolerance
  * ---------------------------------------
  * Table used to fill {@link receptors_to_assessment_areas}.
- * Has a extra column in comparison with its counterpart without the *_tolerance suffix.
- * This table will only be created in the nature-grid build; it implements the geometric tolerance. The data for use in the Aerius-products will be exported 
- * with the filter IS TRUE on the is_robust_intersect column and imported in the Aerius-product (like Monitor or Calculator) in the original version of this table, 
  * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. 
  */
 CREATE TABLE receptors_to_assessment_areas_tolerance (
@@ -25,11 +22,6 @@ CREATE INDEX idx_receptors_to_assessment_areas_tolerance_assessment_area_id ON r
  * receptors_to_critical_deposition_areas_tolerance
  * ------------------------------------------------
  * Table used to fill {@link receptors_to_critical_deposition_areas}.
- * Has a extra column in comparison with its counterpart without the *_tolerance suffix.
- * This table will only be created in the nature-grid build; it implements the geometric tolerance. The data for use in the Aerius-products will be exported 
- * with the filter IS TRUE on the is_robust_intersect column and imported in the Aerius-product (like Monitor or Calculator) in the original version of this table, 
- * so without the "_tolerance" profix.
- *
  * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. 
  */
 CREATE TABLE receptors_to_critical_deposition_areas_tolerance (

@@ -2,7 +2,6 @@
  * critical_deposition_areas
  * -------------------------
  * Table with the critical deposition areas with associated type, critical deposition value, and whether or not they are designated. 
- * This is used exclusively in the nature-grid build and has an added column:
  * @column geometry_buffered. This is the inward-buffered version of the geometry column, used in the tolerance implementation. 
  * This includes both the set of all habitat areas and the set of relevant habitat areas. 
  */
