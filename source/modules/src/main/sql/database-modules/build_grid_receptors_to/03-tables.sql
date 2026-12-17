@@ -1,9 +1,8 @@
 /*
  * receptors_to_assessment_areas_tolerance
  * ---------------------------------------
- * Table linking receptors and assessment areas (mostly natura2000 areas) with the intersected surface.
- * The link is determined based on the hexagon at zoom level 1 corresponding to the receptor.
- * Has a extra column in comparison with its counterpart without the *_tolerance profix.
+ * Table used to fill {@link receptors_to_assessment_areas}.
+ * Has a extra column in comparison with its counterpart without the *_tolerance suffix.
  * This table will only be created in the nature-grid build; it implements the geometric tolerance. The data for use in the Aerius-products will be exported 
  * with the filter IS TRUE on the is_robust_intersect column and imported in the Aerius-product (like Monitor or Calculator) in the original version of this table, 
  * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. 
@@ -25,17 +24,13 @@ CREATE INDEX idx_receptors_to_assessment_areas_tolerance_assessment_area_id ON r
 /*
  * receptors_to_critical_deposition_areas_tolerance
  * ------------------------------------------------
- * Table linking hexagons (by receptor_id), critical deposition areas and assessment areas (mostly natura2000 areas) with the intersected surface
- * and corresponding coverage of that critical deposition area. Has a extra column in comparison with its counterpart without the *_tolerance profix.
+ * Table used to fill {@link receptors_to_critical_deposition_areas}.
+ * Has a extra column in comparison with its counterpart without the *_tolerance suffix.
  * This table will only be created in the nature-grid build; it implements the geometric tolerance. The data for use in the Aerius-products will be exported 
  * with the filter IS TRUE on the is_robust_intersect column and imported in the Aerius-product (like Monitor or Calculator) in the original version of this table, 
  * so without the "_tolerance" profix.
  *
  * @column is_robust_intersect Boolean if the corresponding receptor is also present in the set which is determined with the tolerance-buffer. 
- * @column surface Area of the intersection of the hexagon and the critical deposition area.
- * @column receptor_habitat_coverage Average coverage of the critical deposition area on this receptor.
- * The coverage of all (relevant) habitat types that intersect with the hexagon is weighted according to the intersection surface, and averaged.
- * By multiplying the receptor_habitat_coverage value with the surface value, a valid cartographic surface is determined for this combination of receptor and critical deposition area.
  */
 CREATE TABLE receptors_to_critical_deposition_areas_tolerance (
 	assessment_area_id integer NOT NULL,

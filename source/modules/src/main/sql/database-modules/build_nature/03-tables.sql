@@ -10,8 +10,6 @@ CREATE TABLE critical_deposition_areas (
 	assessment_area_id integer NOT NULL,
 	type critical_deposition_area_type NOT NULL,
 	critical_deposition_area_id integer NOT NULL,
-	name text NOT NULL,
-	description text NOT NULL,
 	relevant boolean NOT NULL,
 	geometry geometry(MultiPolygon),
 	geometry_buffered geometry(Multipolygon),
@@ -28,7 +26,7 @@ CREATE INDEX idx_critical_deposition_areas_geometry_buffered_gist ON critical_de
  * buffered_assessment_areas_geometries
  * ------------------------------------
  * Table that holds the pkey of assessment_areas, extended with a geometry column which is used in the tolerance-implementation 
- * during the nature-grid build. The geometry- column is buffered inward.
+ * during the nature-grid build. The geometry column is buffered inward.
  */
 CREATE TABLE buffered_assessment_areas_geometries (
 	assessment_area_id integer NOT NULL,
@@ -45,7 +43,7 @@ CREATE INDEX idx_buffered_assessment_areas_geometries_geometry_gist ON buffered_
  * buffered_natura2000_directive_areas_geometries
  * ----------------------------------------------
  * Table that holds the pkey of natura2000_directive_areas, extended with a geometry column which is used in the tolerance-implementation 
- * during the nature-grid build. The geometry- column is buffered inward.
+ * during the nature-grid build. The geometry column is buffered inward.
  */
 CREATE TABLE buffered_natura2000_directive_areas_geometries (
 	natura2000_area_id integer NOT NULL,
@@ -63,7 +61,7 @@ CREATE INDEX idx_buffered_natura2000_directive_areas_geometries_geometry_gist ON
  * buffered_habitat_areas_geometries
  * ---------------------------------
  * Table that holds the pkey of of habitat_areas, extended with a geometry column which is used in the tolerance-implementation 
- * during the nature-grid build. The geometry- column is buffered inward.
+ * during the nature-grid build. The geometry column is buffered inward.
  */
 CREATE TABLE buffered_habitat_areas_geometries (
 	habitat_area_id integer NOT NULL,
